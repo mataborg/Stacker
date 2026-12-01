@@ -52,7 +52,6 @@ services:
     image: traefik:latest
     secrets:
       - traefik_token
-      - traefik_users
     environment:
       - PUID=12002
       - PGID=12000
