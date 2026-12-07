@@ -45,20 +45,20 @@ services:
     ports:
       - 8686:8686
 
-  soulseek:
-    image: slskd/slskd
-    container_name: soulseek
-    environment:
-      - PUID=13004
-      - PGID=13000
-      - TZ=America/Boise
-      - SLSKD_REMOTE_CONFIGURATION=true
-    volumes:
-      - /nfs/slskd:/app
-    ports:
-      - "5030:5030"
-      - "5031:5031"
-      - "50300:50300"
+  # soulseek:
+  #   image: slskd/slskd
+  #   container_name: soulseek
+  #   environment:
+  #     - PUID=13004
+  #     - PGID=13000
+  #     - TZ=America/Boise
+  #     - SLSKD_REMOTE_CONFIGURATION=true
+  #   volumes:
+  #     - /nfs/slskd:/app
+  #   ports:
+  #     - 5030:5030
+  #     - 5031:5031
+  #     - 50300:50300
   
   seerr:
     image: ghcr.io/seerr-team/seerr:latest
