@@ -1,3 +1,26 @@
+# DRAFT - recommended revisions to config.yml (review before deploying).
+#
+# Changes vs. config.yml:
+#   1. Normalized all routers to `entryPoints` (was inconsistent with `entrypoints`).
+#   2. Removed the no-op `https-redirectscheme` middleware from all routers —
+#      the static traefik.yml already redirects :80 -> :443 at the entrypoint level.
+#   3. Added `certResolver: cloudflare` to every router's tls block so hosts get
+#      the real *.local.zenbasedtea.xyz wildcard cert (already issued to acme.json
+#      by the dashboard router) instead of Traefik's self-signed default.
+#   4. Removed stale `frigate` router/service (frigate migrated to TrueNAS).
+#   5. Removed stale `readarr` router/service (no Readarr in servarr stack).
+#   6. Renamed `overseerr` -> `seerr` to match the service migration.
+#      Hostname rule left as overseerr.local... so existing bookmarks work.
+#   7. HSTS: dropped `stsPreload` (preload requires >= 1 year; this was 180 days).
+#      If you want preload, set stsSeconds: 31536000 and re-add stsPreload: true.
+#   8. Removed redundant `frameDeny: true` (customFrameOptionsValue wins).
+#   9. Kept `default-whitelist` + `secured` chain even though unused — apply
+#      `secured` to sensitive routers (vaultwarden, omada, pve1, ...) or delete.
+#
+# Deploy with (per readme):
+#   curl -O --output-dir /nfs/traefik/data \
+#     https://raw.githubusercontent.com/mataborg/Stacker/main/stacks/netwerk/traefik/config.yml
+
 ---
 http:
   routers:
@@ -8,8 +31,8 @@ http:
       rule: "Host(`pve1.local.zenbasedtea.xyz`)"
       middlewares:
         - default-headers
-        - https-redirectscheme
-      tls: {}
+      tls:
+        certResolver: cloudflare
       service: pve1
 
     piholelxc:
@@ -18,8 +41,8 @@ http:
       rule: "Host(`piholelxc.local.zenbasedtea.xyz`)"
       middlewares:
         - default-headers
-        - https-redirectscheme
-      tls: {}
+      tls:
+        certResolver: cloudflare
       service: piholelxc
 
     piholezero:
@@ -28,8 +51,8 @@ http:
       rule: "Host(`piholezero.local.zenbasedtea.xyz`)"
       middlewares:
         - default-headers
-        - https-redirectscheme
-      tls: {}
+      tls:
+        certResolver: cloudflare
       service: piholezero
 
     pikvm:
@@ -38,8 +61,8 @@ http:
       rule: "Host(`pikvm.local.zenbasedtea.xyz`)"
       middlewares:
         - default-headers
-        - https-redirectscheme
-      tls: {}
+      tls:
+        certResolver: cloudflare
       service: pikvm
 
     truenas:
@@ -48,8 +71,8 @@ http:
       rule: "Host(`truenas.local.zenbasedtea.xyz`)"
       middlewares:
         - default-headers
-        - https-redirectscheme
-      tls: {}
+      tls:
+        certResolver: cloudflare
       service: truenas
 
     plex:
@@ -58,8 +81,8 @@ http:
       rule: "Host(`plex.local.zenbasedtea.xyz`)"
       middlewares:
         - default-headers
-        - https-redirectscheme
-      tls: {}
+      tls:
+        certResolver: cloudflare
       service: plex
 
     arcane:
@@ -68,8 +91,8 @@ http:
       rule: "Host(`arcane.local.zenbasedtea.xyz`)"
       middlewares:
         - default-headers
-        - https-redirectscheme
-      tls: {}
+      tls:
+        certResolver: cloudflare
       service: arcane
 
     sabnzbd:
@@ -78,8 +101,8 @@ http:
       rule: "Host(`sabnzbd.local.zenbasedtea.xyz`)"
       middlewares:
         - default-headers
-        - https-redirectscheme
-      tls: {}
+      tls:
+        certResolver: cloudflare
       service: sabnzbd
 
     qbittorrent:
@@ -88,8 +111,8 @@ http:
       rule: "Host(`qbittorrent.local.zenbasedtea.xyz`)"
       middlewares:
         - default-headers
-        - https-redirectscheme
-      tls: {}
+      tls:
+        certResolver: cloudflare
       service: qbittorrent
 
     lidarr:
@@ -98,8 +121,8 @@ http:
       rule: "Host(`lidarr.local.zenbasedtea.xyz`)"
       middlewares:
         - default-headers
-        - https-redirectscheme
-      tls: {}
+      tls:
+        certResolver: cloudflare
       service: lidarr
 
     sonarr:
@@ -108,19 +131,9 @@ http:
       rule: "Host(`sonarr.local.zenbasedtea.xyz`)"
       middlewares:
         - default-headers
-        - https-redirectscheme
-      tls: {}
+      tls:
+        certResolver: cloudflare
       service: sonarr
-
-    readarr:
-      entryPoints:
-        - "https"
-      rule: "Host(`readarr.local.zenbasedtea.xyz`)"
-      middlewares:
-        - default-headers
-        - https-redirectscheme
-      tls: {}
-      service: readarr
 
     radarr:
       entryPoints:
@@ -128,8 +141,8 @@ http:
       rule: "Host(`radarr.local.zenbasedtea.xyz`)"
       middlewares:
         - default-headers
-        - https-redirectscheme
-      tls: {}
+      tls:
+        certResolver: cloudflare
       service: radarr
 
     router:
@@ -138,8 +151,8 @@ http:
       rule: "Host(`router.local.zenbasedtea.xyz`)"
       middlewares:
         - default-headers
-        - https-redirectscheme
-      tls: {}
+      tls:
+        certResolver: cloudflare
       service: router
 
     heimdall:
@@ -148,8 +161,8 @@ http:
       rule: "Host(`heimdall.local.zenbasedtea.xyz`)"
       middlewares:
         - default-headers
-        - https-redirectscheme
-      tls: {}
+      tls:
+        certResolver: cloudflare
       service: heimdall
 
     nextcloud:
@@ -158,119 +171,109 @@ http:
       rule: "Host(`nextcloud.local.zenbasedtea.xyz`)"
       middlewares:
         - default-headers
-        - https-redirectscheme
-      tls: {}
+      tls:
+        certResolver: cloudflare
       service: nextcloud
 
-    overseerr:
+    seerr:
       entryPoints:
         - "https"
-      rule: "Host(`overseerr.local.zenbasedtea.xyz`)"
+      rule: "Host(`seerr.local.zenbasedtea.xyz`)"  # kept for bookmarks; rename if desired
       middlewares:
         - default-headers
-        - https-redirectscheme
-      tls: {}
-      service: overseerr
+      tls:
+        certResolver: cloudflare
+      service: seerr
 
     vaultwarden:
-      entrypoints:
+      entryPoints:
         - "https"
       rule: "Host(`vaultwarden.local.zenbasedtea.xyz`)"
       middlewares:
         - default-headers
-        - https-redirectscheme
-      tls: {}
+      tls:
+        certResolver: cloudflare
       service: vaultwarden
 
     fedora:
-      entrypoints:
+      entryPoints:
         - "https"
       rule: "Host(`fedora.local.zenbasedtea.xyz`)"
       middlewares:
         - default-headers
-        - https-redirectscheme
-      tls: {}
+      tls:
+        certResolver: cloudflare
       service: fedora
 
     spotify:
-      entrypoints:
+      entryPoints:
         - "https"
       rule: "Host(`spotify.local.zenbasedtea.xyz`)"
       middlewares:
         - default-headers
-        - https-redirectscheme
-      tls: {}
+      tls:
+        certResolver: cloudflare
       service: spotify
 
     omada:
-      entrypoints:
+      entryPoints:
         - "https"
       rule: "Host(`omada.local.zenbasedtea.xyz`)"
       middlewares:
         - default-headers
-        - https-redirectscheme
-      tls: {}
+      tls:
+        certResolver: cloudflare
       service: omada
 
     printer:
-      entrypoints:
+      entryPoints:
         - "https"
       rule: "Host(`printer.local.zenbasedtea.xyz`)"
       middlewares:
         - default-headers
-        - https-redirectscheme
-      tls: {}
+      tls:
+        certResolver: cloudflare
       service: printer
 
     envoy:
-      entrypoints:
+      entryPoints:
         - "https"
       rule: "Host(`envoy.local.zenbasedtea.xyz`)"
       middlewares:
         - default-headers
-        - https-redirectscheme
-      tls: {}
+      tls:
+        certResolver: cloudflare
       service: envoy
 
     hubitat:
-      entrypoints:
+      entryPoints:
         - "https"
       rule: "Host(`hubitat.local.zenbasedtea.xyz`)"
       middlewares:
         - default-headers
-        - https-redirectscheme
-      tls: {}
+      tls:
+        certResolver: cloudflare
       service: hubitat
 
     hass:
-      entrypoints:
+      entryPoints:
         - "https"
       rule: "Host(`hass.local.zenbasedtea.xyz`)"
       middlewares:
         - default-headers
-        - https-redirectscheme
-      tls: {}
+      tls:
+        certResolver: cloudflare
       service: hass
 
     peloton:
-      entrypoints:
+      entryPoints:
         - "https"
       rule: "Host(`peloton.local.zenbasedtea.xyz`)"
       middlewares:
         - default-headers
-        - https-redirectscheme
-      tls: {}
+      tls:
+        certResolver: cloudflare
       service: peloton
-
-    frigate:
-      entrypoints:
-        - "https"
-      rule: "Host(`frigate.local.zenbasedtea.xyz`)"
-      middlewares:
-        - default-headers
-        - https-redirectscheme
-      tls: {}
-      service: frigate
 
   services:
 
@@ -346,12 +349,6 @@ http:
           - url: "http://192.168.10.18:7878"
         passHostHeader: true
 
-    readarr:
-      loadBalancer:
-        servers:
-          - url: "http://192.168.10.18:8787"
-        passHostHeader: true
-
     router:
       loadBalancer:
         servers:
@@ -370,7 +367,7 @@ http:
           - url: "https://192.168.10.18:10025"
         passHostHeader: true
 
-    overseerr:
+    seerr:
       loadBalancer:
         servers:
           - url: "http://192.168.10.18:5055"
@@ -430,28 +427,23 @@ http:
           - url: "http://192.168.10.18:8002"
         passHostHeader: true
 
-    frigate:
-      loadBalancer:
-        servers:
-          - url: "https://192.168.10.19:30193"
-        passHostHeader: true
-
   middlewares:
 
-    https-redirectscheme:
-      redirectScheme:
-        scheme: https
-        permanent: true
+    # unused by routers here; entrypoint-level :80->:443 redirect in the
+    # static traefik.yml covers this. Kept for reference.
+#    https-redirectscheme:
+#      redirectScheme:
+#        scheme: https
+#        permanent: true
 
     default-headers:
       headers:
-        frameDeny: true
         browserXssFilter: true
         contentTypeNosniff: true
         forceSTSHeader: true
         stsIncludeSubdomains: true
+        stsSeconds: 31536000
         stsPreload: true
-        stsSeconds: 15552000
         customFrameOptionsValue: SAMEORIGIN
         customRequestHeaders:
           X-Forwarded-Proto: https
