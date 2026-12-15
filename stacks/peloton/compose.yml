@@ -14,8 +14,6 @@ services:
 
   p2g-webui:
     image: philosowaffle/peloton-to-garmin:webui-stable
-    links:
-      - p2g-api
     environment:
       - TZ=America/Boise
       - P2G_CONFIG_DIRECTORY=/app/config

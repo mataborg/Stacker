@@ -41,6 +41,6 @@ services:
 
 secrets:
   marianextcloud_root:
-     external: true
+    external: true
   marianextcloud_sql:
-     external: true
+    external: true

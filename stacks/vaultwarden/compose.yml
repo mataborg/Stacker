@@ -49,9 +49,10 @@ secrets:
      external: true
   vaultwardendb_url:
      external: true
+  vaultwarden_domain:
+     external: true
   smtp_username:
      external: true
   smtp_password:
      external: true
-  vaultwarden_domain:
-     external: true
+
