@@ -36,7 +36,7 @@ services:
       - PGID=13000
       - UMASK=002
       - TZ=America/Boise
-      - DOCKER-MODS=linuxserver/mods:lidarr-flac2mp3
+      - DOCKER_MODS=linuxserver/mods:lidarr-flac2mp3
     volumes:
       - /arr:/data
       - lidarr:/config

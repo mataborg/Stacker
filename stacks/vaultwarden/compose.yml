@@ -44,15 +44,14 @@ services:
 
 secrets:
   mariavwdn_root:
-     external: true
+    external: true
   mariavwdn_sql:
-     external: true
+    external: true
   vaultwardendb_url:
-     external: true
+    external: true
   vaultwarden_domain:
-     external: true
+    external: true
   smtp_username:
-     external: true
+    external: true
   smtp_password:
-     external: true
-
+    external: true

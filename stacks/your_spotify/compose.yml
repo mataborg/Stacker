@@ -21,8 +21,8 @@ services:
       - PUID=16001
       - PGID=16000
       - TZ=America/Boise
-      - FILE__SPOTIFY_PUBLIC=/run/secrets/your_spotify_public
-      - FILE__SPOTIFY_SECRET=/run/secrets/your_spotify_secret
+      - SPOTIFY_PUBLIC_FILE=/run/secrets/your_spotify_public
+      - SPOTIFY_SECRET_FILE=/run/secrets/your_spotify_secret
       - MONGO_ENDPOINT=mongodb://db:27017/your_spotify
       - SPOTIFY_API_DELAY_MS=2000
     ports:
@@ -35,6 +35,6 @@ volumes:
 
 secrets:
   your_spotify_public:
-     external: true
+    external: true
   your_spotify_secret:
-     external: true
+    external: true
