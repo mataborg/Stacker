@@ -445,13 +445,6 @@ http:
 
   middlewares:
 
-    # unused by routers here; entrypoint-level :80->:443 redirect in the
-    # static traefik.yml covers this. Kept for reference.
-#    https-redirectscheme:
-#      redirectScheme:
-#        scheme: https
-#        permanent: true
-
     default-headers:
       headers:
         browserXssFilter: true
