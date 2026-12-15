@@ -25,6 +25,16 @@
 http:
   routers:
 
+    frigate:
+      entrypoints:
+        - "https"
+      rule: "Host(`frigate.local.zenbasedtea.xyz`)"
+      middlewares:
+        - default-headers
+      tls:
+        certResolver: cloudflare
+      service: frigate
+
     pve1:
       entryPoints:
         - "https"
@@ -276,6 +286,12 @@ http:
       service: peloton
 
   services:
+
+    frigate:
+      loadBalancer:
+        servers:
+          - url: "https://192.168.10.19:30193"
+        passHostHeader: true
 
     pve1:
       loadBalancer:
