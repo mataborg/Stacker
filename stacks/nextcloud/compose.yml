@@ -1,5 +1,4 @@
 ---
-version: '3.9'
 
 services:
   db:
@@ -8,8 +7,8 @@ services:
       - marianextcloud_root
       - marianextcloud_sql
     environment:
-      - MYSQL_ROOT_PASSWORD=/run/secrets/marianextcloud_root
-      - MYSQL_PASSWORD=/run/secrets/marianextcloud_sql
+      - FILE__MYSQL_ROOT_PASSWORD=/run/secrets/marianextcloud_root
+      - FILE__MYSQL_PASSWORD=/run/secrets/marianextcloud_sql
       - MYSQL_DATABASE=nextcloud
       - MYSQL_USER=nextcloud
       - PUID=14002
@@ -17,17 +16,17 @@ services:
       - TZ=America/Boise
     volumes:
       - /nfs/mariadbnextcloud/config:/config
-    ports:
-      - 3306:3306
+    # ports:
+    #   - 3306:3306
 
   app:
     image: lscr.io/linuxserver/nextcloud:latest
     secrets:
       - marianextcloud_sql
-    links:
-      - db
+    # links:
+    #   - db
     environment:
-      - MYSQL_PASSWORD=/run/secrets/marianextcloud_sql
+      - FILE__MYSQL_PASSWORD=/run/secrets/marianextcloud_sql
       - MYSQL_DATABASE=nextcloud
       - MYSQL_USER=nextcloud
       - MYSQL_HOST=db
@@ -36,7 +35,8 @@ services:
       - TZ=America/Boise
       - DOCKER_MODS=linuxserver/mods:universal-package-install
       - INSTALL_PACKAGES=samba-client
-      - NEXTCLOUD_TRUSTED_DOMAINS='nextcloud.local.zenbasedtea.xyz','192.168.10.18'
+      - NEXTCLOUD_TRUSTED_DOMAINS=nextcloud.local.zenbasedtea.xyz 192.168.10.18
+
     volumes:
       - /nfs/nextcloud/data:/data
       - /nfs/nextcloud/config:/config
