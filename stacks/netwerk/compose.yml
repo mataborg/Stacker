@@ -108,8 +108,6 @@ volumes:
 secrets:
   traefik_token:
     external: true
-  traefik_users:
-    external: true
   pihole_primary:
     external: true
   pihole_secondary:
