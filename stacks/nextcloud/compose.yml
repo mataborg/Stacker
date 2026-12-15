@@ -7,8 +7,8 @@ services:
       - marianextcloud_root
       - marianextcloud_sql
     environment:
-      - FILE__MYSQL_ROOT_PASSWORD=/run/secrets/marianextcloud_root
-      - FILE__MYSQL_PASSWORD=/run/secrets/marianextcloud_sql
+      - MYSQL_ROOT_PASSWORD_FILE=/run/secrets/marianextcloud_root
+      - MYSQL_PASSWORD_FILE=/run/secrets/marianextcloud_sql
       - MYSQL_DATABASE=nextcloud
       - MYSQL_USER=nextcloud
       - PUID=14002
@@ -16,17 +16,13 @@ services:
       - TZ=America/Boise
     volumes:
       - /nfs/mariadbnextcloud/config:/config
-    # ports:
-    #   - 3306:3306
 
   app:
     image: lscr.io/linuxserver/nextcloud:latest
     secrets:
       - marianextcloud_sql
-    # links:
-    #   - db
     environment:
-      - FILE__MYSQL_PASSWORD=/run/secrets/marianextcloud_sql
+      - MYSQL_PASSWORD_FILE=/run/secrets/marianextcloud_sql
       - MYSQL_DATABASE=nextcloud
       - MYSQL_USER=nextcloud
       - MYSQL_HOST=db
