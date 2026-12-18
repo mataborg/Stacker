@@ -338,7 +338,7 @@ http:
     sabnzbd:
       loadBalancer:
         servers:
-          - url: "https://192.168.10.18:10027"
+          - url: "http://192.168.10.18:10027"
         passHostHeader: true
 
     qbittorrent:
